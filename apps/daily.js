@@ -50,6 +50,12 @@ export class DailyNote extends AmsPlugin {
         bat: user.bat,
       })
 
+      // 小组件接口返回服务端快照，需先 refreshData 才是最新数据
+      if (!(await this.checkWavesToken(wavesApi, user))) {
+        msgList.push(`账号[${user.gameUid}] 登录已过期，请重新登录`)
+        continue
+      }
+
       const res = await wavesApi.getWidgetRefresh()
       if (!res.status) {
         msgList.push(`账号[${user.gameUid}] 查询每日体力失败: ${res.msg}`)
